@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Premium Academic Palette - Deep Blue & Gold */
+  --background: 210 20% 98%;
+  --foreground: 224 71% 4%;
+  
+  --primary: 224 64% 33%; /* Royal Blue */
+  --primary-foreground: 210 40% 98%;
+  
+  --secondary: 43 96% 56%; /* Gold Accent */
+  --secondary-foreground: 224 71% 4%;
+  
+  --muted: 220 14% 94%;
+  --muted-foreground: 220 8% 46%;
+  
+  --accent: 224 64% 95%;
+  --accent-foreground: 224 64% 33%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 224 64% 33%;
+  
+  --radius: 0.75rem;
+
+  --font-arabic: 'Cairo', sans-serif;
+  --font-english: 'Outfit', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-arabic);
+  }
+  
+  /* Use English font for numbers and English text classes */
+  .font-en {
+    font-family: var(--font-english);
+  }
+}
+
+/* RTL Support Utilities */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+}
